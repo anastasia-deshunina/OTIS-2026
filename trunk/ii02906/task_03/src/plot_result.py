@@ -1,4 +1,3 @@
-import sys
 import csv
 import matplotlib.pyplot as plt
 
@@ -14,8 +13,10 @@ def read_csv(path):
     return taus, setpoints, ys, us
 
 def main():
-    csv_file = sys.argv[1]
-    out_png = sys.argv[2]
+    # Жестко прописанные имена файлов (без sys.argv, чтобы не было Path Traversal)
+    csv_file = "results_pid.csv"
+    out_png = "result_pid.png"
+    
     taus, setpoints, ys, us = read_csv(csv_file)
 
     plt.figure(figsize=(10, 6))

@@ -1,20 +1,13 @@
 #pragma once
 
-/**
- * @file PIDController.h
- * @brief Discrete PID controller.
- */
-
- /**
-  * @class PIDController
-  * @brief Implements Proportional-Integral-Derivative control.
-  */
 class PIDController {
 private:
-    double Kp, Ki, Kd;
+    double Kp;
+    double Ki;
+    double Kd;
     double dt;
-    double prev_error;
-    double integral;
+    double prev_error = 0; 
+    double integral = 0;
     double max_output;
     double min_output;
 
