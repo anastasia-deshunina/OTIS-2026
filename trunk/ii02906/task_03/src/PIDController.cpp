@@ -1,7 +1,8 @@
 #include "PIDController.h"
 
+// ¬ конструкторе убраны integral и prev_error (они в .h), а min_output идет перед max_output
 PIDController::PIDController(double kp, double ki, double kd, double dt, double min_out, double max_out)
-    : Kp(kp), Ki(ki), Kd(kd), dt(dt), prev_error(0), integral(0), min_output(min_out), max_output(max_out) {
+    : Kp(kp), Ki(ki), Kd(kd), dt(dt), max_output(max_out), min_output(min_out) {
 }
 
 double PIDController::calculate(double setpoint, double current_value) {
