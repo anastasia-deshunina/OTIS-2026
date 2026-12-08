@@ -1,0 +1,10 @@
+^D:\OTIS\OTIS-2026\TRUNK\II02906\TASK_01\SRC\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/OTIS/OTIS-2026/trunk/ii02906/task_01/src -BD:/OTIS/OTIS-2026/build_lab1 --check-stamp-file D:/OTIS/OTIS-2026/build_lab1/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
