@@ -1,4 +1,4 @@
-import csv
+п»їimport csv
 import matplotlib.pyplot as plt
 
 def read_csv(path):
@@ -13,18 +13,20 @@ def read_csv(path):
     return taus, setpoints, ys, us
 
 def main():
-    # Жестко прописанные имена файлов (без sys.argv, чтобы не было Path Traversal)
     csv_file = "results_pid.csv"
-    out_png = "result_pid.png"
+    out_png = ".\\result_pid.png"
     
     taus, setpoints, ys, us = read_csv(csv_file)
+    errors = [sp - y for sp, y in zip(setpoints, ys)]
 
     plt.figure(figsize=(10, 6))
     plt.plot(taus, setpoints, 'r--', label='Setpoint')
-    plt.plot(taus, ys, 'b-o', label='Output')
+    plt.plot(taus, ys, 'b-', label='Output')
     plt.plot(taus, us, 'g-', label='Control')
+    plt.plot(taus, errors, 'm-', label='Error')
     plt.legend()
     plt.grid(True)
+    plt.show
     plt.savefig(out_png)
     plt.close()
 

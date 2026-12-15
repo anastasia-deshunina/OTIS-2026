@@ -3,6 +3,8 @@
 #include <cmath>
 #include <iomanip>
 #include <cstdlib>
+#include <clocale>
+#include <string>
 #include "LinearModel.h"
 #include "NonLinearModel.h"
 #include "DiffEqModel.h"
@@ -21,13 +23,13 @@ int main() {
     double Kp;
     double Ki;
     double Kd;
-    cout << "Введите Kp, Ki, Kd (через пробел): ";
+    cout << "Выберите Kp, Ki, Kd (через пробел): ";
     cin >> Kp >> Ki >> Kd;
     cin.clear(); cin.ignore(10000, '\n');
 
     double u_min;
     double u_max;
-    cout << "Введите лимиты (min, max): ";
+    cout << "Выберите границы (min, max): ";
     cin >> u_min >> u_max;
     cin.clear(); cin.ignore(10000, '\n');
 
@@ -47,11 +49,25 @@ int main() {
         cin >> steps;
     }
 
+    double target_error = 0.0;
+    if (mode == 2) {
+        cout << "Введите достижимую ошибку: ";
+        cin >> target_error;
+        cin.clear(); cin.ignore(10000, '\n');
+    }
+
     ofstream outFile("results_pid.csv");
     outFile << "Step;Setpoint;Output;Control\n";
+
+    cout << "\n" << setw(6) << "Step"
+        << setw(12) << "Setpoint"
+        << setw(12) << "Output"
+        << setw(12) << "Control"
+        << setw(12) << "Error" << "\n";
+    cout << string(54, '-') << "\n";
+
     double y = 0.0;
     int t = 0;
-    double target_error = 0.5;
     bool isFinished = false;
 
     while (!isFinished) {
@@ -68,10 +84,17 @@ int main() {
             else if (modelChoice == 3) y = diffModel.step(u);
 
             outFile << t << ";" << setpoint << ";" << y << ";" << u << "\n";
+
+            cout << setw(6) << t
+                << setw(12) << fixed << setprecision(3) << setpoint
+                << setw(12) << y
+                << setw(12) << u
+                << setw(12) << (setpoint - y) << "\n";
+
             t++;
 
             if (mode == 1 && t >= steps) isFinished = true;
-            if (mode == 2 && t >= 200) isFinished = true;
+            if (mode == 2 && t >= 5000) isFinished = true;
         }
     }
 
